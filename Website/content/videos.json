@@ -738,5 +738,32 @@
    "mood": "epic",
    "stars": 4
   }
- }
+ },
+ "edits": [
+  {
+   "hero": "ulrick",
+   "id": "hbDo5rGAG1I",
+   "title": "Ulrick: The Harbinger"
+  },
+  {
+   "hero": "durzo",
+   "id": "Cw2zKHCtS0w",
+   "title": "Durzo: Harbinger of Death"
+  },
+  {
+   "hero": "gideon",
+   "id": "ZHs2XzMj6ek",
+   "title": "Gideon: Between Life and Death"
+  },
+  {
+   "hero": "derek",
+   "id": "",
+   "title": "D.E.R.E.K.: The Golden Enigma"
+  },
+  {
+   "hero": "fiddle",
+   "id": "cG4rhlnPgQs",
+   "title": "Fiddle: Champion of the Deep"
+  }
+ ]
 }

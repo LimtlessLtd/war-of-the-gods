@@ -324,6 +324,7 @@ function renderHero(id) {
   const first = h.name.split(' ')[0];
   const painted = D.art.filter(m => (m.pcs || []).includes(h.id));
   const cover = painted.slice().sort(byRank)[0];
+  const edit = (D.videos.edits || []).find(e => e.hero === h.id && e.id);
   const none = k => h.to && h.to < 14 ? `Sessions 1–13 were never recorded in full, so ${esc(first)}'s ${k} moments live on only in legend.` : `No ${k} moments with ${esc(first)} have been clipped yet.`;
   const block = (title, list, empty) => `<h3 class="sec">${title}</h3>${list.length ? `<div class="moments">${list.map(card).join('')}</div>` : `<p class="empty">${empty}</p>`}`;
   const shown = [...top(st.epic), ...top(st.funny)];
@@ -341,6 +342,7 @@ function renderHero(id) {
         <div class="sp-meta"><span>${esc(h.who)}</span></div>
         <p class="sp-text">${esc(h.bio)}</p>
         ${h.tag ? `<p class="hp-tag">${esc(h.tag)}</p>` : ''}
+        ${edit ? `<p><a class="btn" href="https://www.youtube.com/shorts/${esc(edit.id)}" target="_blank" rel="noopener">▶ Watch ${esc(first)}'s edit</a></p>` : ''}
         <div class="hp-stats"><div class="stat"><b>${st.ms.length + st.sh.length}</b><span>moments &amp; clips</span></div><div class="stat"><b>${st.epic.length}</b><span>epic</span></div><div class="stat"><b>${st.funny.length}</b><span>funny</span></div><div class="stat"><b>${h.arc.length}</b><span>sessions in the chronicle</span></div></div>
       </div>
     </div>
@@ -401,7 +403,9 @@ function renderWatch() {
   const link = (u, t, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span class="k">${esc(k || '')}</span></a>`;
   const yt = id => 'https://www.youtube.com/watch?v=' + id;
   const shorts = Object.entries(V.clips).filter(([id, c]) => c.kind === 'short' && id !== V.intro);
+  const edits = (V.edits || []).filter(e => e.id);
   $('#watch').innerHTML = `
+    ${edits.length ? `<h3 class="mh">Character edits</h3><div class="media">${edits.map(e => link('https://www.youtube.com/shorts/' + e.id, e.title, 'edit')).join('')}</div>` : ''}
     <h3 class="mh">Remembering the fallen</h3><div class="media">${link(yt(V.tribute), 'Lyrial & Nate Tribute', 'tribute')}${link('https://www.youtube.com/shorts/' + V.intro, 'War of the Gods: Intro', 'short')}${link(yt(V.summary), 'An AI Summary of Sessions 1–13', 'summary')}</div>
     <h3 class="mh">The gods reveal themselves</h3><div class="media">${V.reveals.map(r => link(yt(r.id), r.title, 'reveal')).join('')}</div>
     <h3 class="mh">Hymns</h3><div class="media">${V.hymns.map(r => link(yt(r.id), r.title, 'hymn')).join('')}</div>
